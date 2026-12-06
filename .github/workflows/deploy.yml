@@ -18,7 +18,7 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           # Bez --delete: na serwerze nic nie jest usuwane. .htaccess zostaje ten z serwera.
-          lftp --env-password -p 22 -u afdatax "sftp://ftp.cluster129.hosting.ovh.net" -e "
+          lftp --env-password -p 22 -u afdatax "sftp://ssh.cluster129.hosting.ovh.net" -e "
             set sftp:auto-confirm yes;
             set net:max-retries 2;
             set net:timeout 30;
