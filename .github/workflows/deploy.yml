@@ -22,7 +22,7 @@ jobs:
             set sftp:auto-confirm yes;
             set net:max-retries 2;
             set net:timeout 30;
-            mirror --reverse --verbose --only-newer --ignore-time=no \
+            mirror --reverse --verbose \
               --exclude-glob .git* --exclude-glob .github/ --exclude README.md --exclude .htaccess \
               ./ www/;
             bye"
