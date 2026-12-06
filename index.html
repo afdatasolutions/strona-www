@@ -358,29 +358,39 @@ html,body{background:#02132B!important}
 html[data-af-theme=light],html[data-af-theme=light] body{background:#F6F8FB!important}
 </style>
 <style>
-/* cennik orientacyjny */
+/* modele współpracy i ceny */
 .af .price-group{margin-top:40px}
 .af .price-group>h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:16px}
 .af .prices{display:grid;gap:20px}
 .af .prices.p4{grid-template-columns:repeat(4,1fr)}
 .af .prices.p3{grid-template-columns:repeat(3,1fr)}
-.af .price{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--teal);border-radius:var(--r);padding:24px;display:flex;flex-direction:column}
+.af .price{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--teal);border-radius:var(--r);padding:24px;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
 .af .price.custom{border-top-color:var(--violet)}
 .af .price h4{font:600 18px/1.3 var(--fh);margin:0 0 10px;color:var(--text)}
-.af .price .amt{font:700 26px/1.15 var(--fh);letter-spacing:-.02em;color:var(--teal-ink);margin:0 0 4px}
-.af .price.custom .amt{color:var(--violet);font-size:21px}
-.af .price .per{font-size:13.5px;color:var(--muted);margin:0 0 16px}
-.af .price .scope{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
-.af .price .scope b{display:block;font:600 12px/1 var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.af .price .amt{font:700 24px/1.2 var(--fh);letter-spacing:-.02em;color:var(--teal-ink);margin:0 0 4px;align-self:end}
+.af .price.custom .amt{color:var(--violet)}
+.af .price .per{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.af .price .gain{font-size:15px;color:var(--text);margin:0 0 16px}
+.af .price .scope{padding-top:14px;border-top:1px solid var(--line)}
+.af .price .scope summary{list-style:none;cursor:default;font:600 12px/1 var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.af .price .scope summary::-webkit-details-marker{display:none}
 .af .price .ticks li{font-size:14.5px;padding:4px 0 4px 20px}
 .af .price .ticks li::before{top:13px}
-.af .price-note{margin:28px 0 0;padding:18px 22px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);font-size:15px;color:var(--muted);max-width:none}
+.af .price-note{margin:28px 0 0;padding:18px 22px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);font-size:15px;color:var(--muted)}
+.af .price-note p{margin:0 0 8px}.af .price-note p:last-child{margin:0}
 .af section.alt .price-note{background:var(--bg2)}
 .af .ck{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.af .ck .claim{font:600 22px/1.35 var(--fh);color:var(--teal-ink);margin:-4px 0 20px}
 .af .ck .panel h3{margin-bottom:12px}
 @media (max-width:1140px){.af .prices.p4{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px){.af .prices.p3,.af .ck{grid-template-columns:1fr}}
-@media (max-width:560px){.af .prices.p4{grid-template-columns:1fr}}
+@media (max-width:560px){.af .prices.p4{grid-template-columns:1fr}
+ .af .price{padding:20px}
+ .af .price .gain{margin-bottom:12px}
+ .af .price .scope summary{cursor:pointer;color:var(--teal-ink);margin:0}
+ .af .price .scope summary::after{content:" +"}
+ .af .price .scope[open] summary::after{content:" −"}
+ .af .price .scope[open] summary{margin-bottom:8px}}
 </style>
 
 <div class="af">
@@ -673,10 +683,10 @@ html[data-af-theme=light],html[data-af-theme=light] body{background:#F6F8FB!impo
    <article class="card">
     <div class="top"><svg class="uc" viewBox="0 0 200 96" aria-hidden="true" style="width:200px;height:96px;margin:0;border:0;background:none"><rect class="b" x="6" y="6" width="188" height="22" rx="6"/><rect x="14" y="13" width="84" height="8" rx="4" style="fill:var(--muted);opacity:.5"/><rect class="a" x="150" y="12" width="36" height="10" rx="5"/><rect class="b" x="6" y="37" width="188" height="22" rx="6"/><rect x="14" y="44" width="64" height="8" rx="4" style="fill:var(--muted);opacity:.5"/><rect class="a" x="150" y="43" width="36" height="10" rx="5"/><rect class="b" x="6" y="68" width="188" height="22" rx="6"/><rect x="14" y="75" width="96" height="8" rx="4" style="fill:var(--muted);opacity:.5"/><rect class="a" x="150" y="74" width="36" height="10" rx="5" opacity=".35"/></svg></div>
     <div class="no">Autorskie rozwiązanie <span class="badge t">pilotaż</span></div>
-    <h3>Centrum Controllingu</h3>
+    <h3>Centrum Kontroli</h3>
     <p>Jedno miejsce do prowadzenia zamknięcia miesiąca, pilnowania kompletności danych i kontroli raportowania.</p>
     <p>Dla zespołów finansowych, które chcą skończyć z ręcznym śledzeniem plików, terminów i statusów. Dane zostają na infrastrukturze firmy.</p>
-    <div class="acts"><a href="mailto:kontakt@afdatasolutions.pl?subject=Centrum%20Controllingu%20%E2%80%93%20pilota%C5%BC&amp;body=Dzie%C5%84%20dobry%2C%0A%0Ajeste%C5%9Bmy%20zainteresowani%20Centrum%20Controllingu.%0A%0AFirma%20i%20bran%C5%BCa%3A%0ALiczba%20sp%C3%B3%C5%82ek%3A%0ASystemy%20(ERP%2C%20TMS%2C%20bank)%3A%0ANajbardziej%20czasoch%C5%82onne%20raporty%3A%0A%0APozdrawiam">Dowiedz się więcej →</a></div>
+    <div class="acts"><a href="mailto:kontakt@afdatasolutions.pl?subject=Centrum%20Kontroli%20%E2%80%93%20pilota%C5%BC&amp;body=Dzie%C5%84%20dobry%2C%0A%0Ajeste%C5%9Bmy%20zainteresowani%20Centrum%20Kontroli.%0A%0AFirma%20i%20bran%C5%BCa%3A%0ALiczba%20sp%C3%B3%C5%82ek%3A%0ASystemy%20(ERP%2C%20TMS%2C%20bank)%3A%0ANajbardziej%20czasoch%C5%82onne%20raporty%3A%0A%0APozdrawiam">Dowiedz się więcej →</a></div>
    </article>
   </div>
   <p class="note-line">Poufność danych klientów jest dla mnie priorytetem. Publiczne demonstracje używają danych fikcyjnych.</p>
@@ -748,40 +758,35 @@ html[data-af-theme=light],html[data-af-theme=light] body{background:#F6F8FB!impo
  </div>
 </section>
 
+<section id="centrum-kontroli" class="alt">
+ <div class="wrap ck">
+  <div>
+   <span class="eyebrow">Rozwiązanie flagowe</span>
+   <h2>Centrum Kontroli</h2>
+   <p class="claim">Finanse przedsiębiorstwa pod kontrolą.</p>
+   <p>Autorskie rozwiązanie AF Data Solutions, które przekształca dane księgowe w uporządkowany obraz sytuacji finansowej przedsiębiorstwa.</p>
+   <p>Wyniki finansowe, realizacja budżetu, kontrola poprawności danych oraz obszary wymagające decyzji zarządu w jednym miesięcznym pakiecie raportowym.</p>
+   <p>Rozwiązanie przeznaczone jest dla pojedynczych spółek oraz grup kapitałowych.</p>
+   <p style="margin-top:24px"><a class="btn" href="mailto:kontakt@afdatasolutions.pl?subject=Centrum%20Kontroli%20%E2%80%93%20rozmowa&amp;body=Dzie%C5%84%20dobry%2C%0A%0Ainteresuje%20nas%20Centrum%20Kontroli.%0A%0AFirma%20i%20bran%C5%BCa%3A%0ALiczba%20sp%C3%B3%C5%82ek%3A%0AObecny%20spos%C3%B3b%20raportowania%3A%0A%0APozdrawiam">Porozmawiajmy o Centrum Kontroli</a></p>
+  </div>
+  <div class="panel">
+   <h3>Wycena indywidualna</h3>
+   <ul class="rows">
+    <li>Dla kogo<span>spółki i grupy kapitałowe</span></li>
+    <li>Wynik<span>miesięczny pakiet raportowy dla zarządu</span></li>
+    <li>Źródło danych<span>dane księgowe (JPK_KR)</span></li>
+    <li>Etap<span>produkt w rozwoju</span></li>
+   </ul>
+   <p class="note-line" style="margin-top:16px">Publiczne przykłady przygotowuję wyłącznie na danych fikcyjnych.</p>
+  </div>
+ </div>
+</section>
+
 <section id="ceny">
  <div class="wrap">
   <span class="eyebrow">Ceny</span>
-  <h2>Orientacyjne ceny</h2>
-  <p class="intro" style="margin-bottom:0">Każda współpraca zaczyna się od ustalenia zakresu. Ceny poniżej pokazują poziom wejścia dla typowych projektów i stałej współpracy.</p>
-  <div class="price-group">
-   <h3>Projekty jednorazowe</h3>
-   <div class="prices p4">
-   <article class="price">
-    <h4>Raport Power BI</h4>
-    <p class="amt">od 2 500 zł</p>
-    <p class="per">netto, jednorazowo</p>
-    <div class="scope"><b>Minimalny zakres</b><ul class="ticks"><li>model danych z maks. 2 źródeł (np. eksport z systemu i plik Excel)</li><li>do 3 stron raportu i kluczowe wskaźniki</li><li>jedna runda poprawek</li><li>przekazanie z krótką instrukcją</li></ul></div>
-   </article>
-   <article class="price">
-    <h4>Automatyzacja raportowania</h4>
-    <p class="amt">od 1 500 zł</p>
-    <p class="per">netto, jednorazowo</p>
-    <div class="scope"><b>Minimalny zakres</b><ul class="ticks"><li>jeden raport lub proces</li><li>do 3 plików lub eksportów źródłowych</li><li>odświeżanie bez ręcznego kopiowania danych</li><li>jedna runda poprawek i instrukcja</li></ul></div>
-   </article>
-   <article class="price">
-    <h4>Wdrożenie raportowania Cash Flow</h4>
-    <p class="amt">od 3 000 zł</p>
-    <p class="per">netto, jednorazowo</p>
-    <div class="scope"><b>Minimalny zakres</b><ul class="ticks"><li>jedna spółka</li><li>prognoza tygodniowa na 13 tygodni</li><li>należności, zobowiązania i saldo bankowe</li><li>spotkanie wdrożeniowe i jedna runda poprawek</li></ul></div>
-   </article>
-   <article class="price custom">
-    <h4>Kompleksowe wdrożenia analityczne</h4>
-    <p class="amt">Wycena indywidualna</p>
-    <p class="per">po analizie potrzeb</p>
-    <div class="scope"><b>Zakres</b><ul class="ticks"><li>wiele źródeł danych i integracje z systemami</li><li>model danych dla kilku obszarów firmy</li><li>harmonogram i etapy uzgodnione przed startem</li></ul></div>
-   </article>
-   </div>
-  </div>
+  <h2>Modele współpracy i ceny</h2>
+  <p class="intro" style="margin-bottom:0">Każda współpraca zaczyna się od ustalenia zakresu. Ceny mają charakter orientacyjny i pokazują poziom wejścia dla stałej współpracy oraz typowych projektów.</p>
   <div class="price-group">
    <h3>Stała współpraca</h3>
    <div class="prices p3">
@@ -789,48 +794,65 @@ html[data-af-theme=light],html[data-af-theme=light] body{background:#F6F8FB!impo
     <h4>Utrzymanie i monitoring raportowania</h4>
     <p class="amt">od 2 500 zł</p>
     <p class="per">netto miesięcznie</p>
-    <div class="scope"><b>Minimalny zakres</b><ul class="ticks"><li>kontrola poprawności i terminowości raportów</li><li>reakcja na błędy i zmiany w danych źródłowych</li><li>drobne zmiany w uzgodnionym limicie</li><li>istniejące raporty – bez budowy nowych</li></ul></div>
+    <p class="gain">Istniejące raporty działają poprawnie i są gotowe na czas.</p>
+    <details class="scope" open><summary>Zakres podstawowy</summary><ul class="ticks"><li>kontrola poprawności i terminowości raportów</li><li>reakcja na błędy i zmiany w danych źródłowych</li><li>drobne zmiany w uzgodnionym limicie</li><li>istniejące raporty – bez budowy nowych</li></ul></details>
    </article>
    <article class="price">
     <h4>Controlling finansowy</h4>
     <p class="amt">od 5 000 zł</p>
     <p class="per">netto miesięcznie</p>
-    <div class="scope"><b>Minimalny zakres</b><ul class="ticks"><li>jedna spółka</li><li>zamknięcie miesiąca i raport zarządczy</li><li>budżet vs wykonanie z komentarzem</li><li>prognoza płynności i miesięczne omówienie z zarządem</li></ul></div>
+    <p class="gain">Zarząd co miesiąc wie, gdzie firma zarabia, a gdzie traci.</p>
+    <details class="scope" open><summary>Zakres podstawowy</summary><ul class="ticks"><li>jedna spółka</li><li>raportowanie po zamknięciu miesiąca i raport zarządczy</li><li>budżet vs wykonanie z komentarzem</li><li>prognoza płynności i miesięczne omówienie z zarządem</li></ul></details>
    </article>
    <article class="price custom">
     <h4>Raportowanie i controlling grup kapitałowych</h4>
     <p class="amt">Wycena indywidualna</p>
     <p class="per">zakres ustalany dla grupy spółek</p>
-    <div class="scope"><b>Zakres</b><ul class="ticks"><li>raportowanie dla wielu spółek i całej grupy</li><li>cykl miesięczny: zamknięcie, raporty zarządu, spotkania</li><li>rozrachunki wewnątrz grupy i kontrola spójności danych</li></ul></div>
+    <p class="gain">Spójny obraz wyników każdej spółki i całej grupy.</p>
+    <details class="scope" open><summary>Zakres</summary><ul class="ticks"><li>raportowanie dla wielu spółek i całej grupy</li><li>cykl miesięczny: raportowanie po zamknięciu miesiąca, raporty zarządu, spotkania</li><li>rozrachunki wewnątrz grupy i kontrola spójności danych</li></ul></details>
    </article>
    </div>
   </div>
-  <p class="price-note">Podane ceny mają charakter orientacyjny i są cenami netto. Ostateczna wycena zależy od zakresu projektu, złożoności danych oraz potrzeb przedsiębiorstwa. Zakres i koszt współpracy ustalamy przed rozpoczęciem realizacji.</p>
+  <div class="price-group">
+   <h3>Projekty jednorazowe</h3>
+   <div class="prices p4">
+   <article class="price">
+    <h4>Raport Power BI</h4>
+    <p class="amt">od 2 500 zł</p>
+    <p class="per">netto, jednorazowo</p>
+    <p class="gain">Kluczowe wyniki firmy w jednym, czytelnym raporcie.</p>
+    <details class="scope" open><summary>Zakres podstawowy</summary><ul class="ticks"><li>model danych z maks. 2 źródeł (np. eksport z systemu i plik Excel)</li><li>do 3 stron raportu i kluczowe wskaźniki</li><li>jedna runda poprawek</li><li>przekazanie z krótką instrukcją</li></ul></details>
+   </article>
+   <article class="price">
+    <h4>Automatyzacja raportowania</h4>
+    <p class="amt">od 1 500 zł</p>
+    <p class="per">netto, jednorazowo</p>
+    <p class="gain">Raport, który przygotowuje się bez ręcznego kopiowania.</p>
+    <details class="scope" open><summary>Zakres podstawowy</summary><ul class="ticks"><li>jeden raport lub proces</li><li>do 3 plików lub eksportów źródłowych</li><li>odświeżanie bez ręcznego kopiowania danych</li><li>jedna runda poprawek i instrukcja</li></ul></details>
+   </article>
+   <article class="price">
+    <h4>Wdrożenie raportowania Cash Flow</h4>
+    <p class="amt">od 3 000 zł</p>
+    <p class="per">netto, jednorazowo</p>
+    <p class="gain">Widoczność stanu gotówki na kolejne tygodnie.</p>
+    <details class="scope" open><summary>Zakres podstawowy</summary><ul class="ticks"><li>jedna spółka</li><li>prognoza tygodniowa na 13 tygodni</li><li>należności, zobowiązania i saldo bankowe</li><li>spotkanie wdrożeniowe i jedna runda poprawek</li></ul></details>
+   </article>
+   <article class="price custom">
+    <h4>Kompleksowe wdrożenia analityczne</h4>
+    <p class="amt">Wycena indywidualna</p>
+    <p class="per">po analizie potrzeb</p>
+    <p class="gain">Jeden model danych dla kilku obszarów firmy.</p>
+    <details class="scope" open><summary>Zakres</summary><ul class="ticks"><li>wiele źródeł danych i integracje z systemami</li><li>model danych dla kilku obszarów firmy</li><li>harmonogram i etapy uzgodnione przed startem</li></ul></details>
+   </article>
+   </div>
+  </div>
+  <div class="price-note">
+   <p>Podane ceny mają charakter orientacyjny i są cenami netto. Ostateczna wycena zależy od zakresu projektu, złożoności danych oraz potrzeb przedsiębiorstwa. Zakres i koszt współpracy ustalamy przed rozpoczęciem realizacji.</p>
+   <p>Ceny wejściowe zakładają dostępność danych w uzgodnionej strukturze i odpowiedniej jakości. Dodatkowe prace związane z porządkowaniem danych, integracjami i rozszerzeniem zakresu podlegają osobnej wycenie.</p>
+  </div>
   <div class="after">
-   <p>Nie wiesz, który zakres pasuje do Twojej firmy? Zacznijmy od krótkiej rozmowy.</p>
+   <p>Nie wiesz, który model współpracy pasuje do Twojej firmy? Zacznijmy od krótkiej rozmowy.</p>
    <a class="btn" href="#kontakt">Porozmawiajmy o zakresie</a>
-  </div>
- </div>
-</section>
-
-<section id="centrum-kontroli" class="alt">
- <div class="wrap ck">
-  <div>
-   <span class="eyebrow">Produkt</span>
-   <h2>Centrum Kontroli</h2>
-   <p>Autorskie rozwiązanie AF Data Solutions do miesięcznego raportowania zarządczego na podstawie danych księgowych.</p>
-   <p>Z danych z ksiąg rachunkowych (JPK_KR) powstaje miesięczny pakiet dla zarządu: wynik spółek, porównanie z budżetem, kontrole poprawności danych i lista spraw do decyzji.</p>
-   <p>Rozwiązanie jest obecnie w fazie wdrożeń pilotażowych. Publiczne przykłady pokazuję wyłącznie na danych fikcyjnych.</p>
-   <p style="margin-top:24px"><a class="btn ghost" href="mailto:kontakt@afdatasolutions.pl?subject=Centrum%20Kontroli%20%E2%80%93%20rozmowa&amp;body=Dzie%C5%84%20dobry%2C%0A%0Ainteresuje%20nas%20Centrum%20Kontroli.%0A%0AFirma%20i%20bran%C5%BCa%3A%0ALiczba%20sp%C3%B3%C5%82ek%3A%0AObecny%20spos%C3%B3b%20raportowania%3A%0A%0APozdrawiam">Porozmawiajmy o wdrożeniu</a></p>
-  </div>
-  <div class="panel">
-   <h3>Wycena indywidualna</h3>
-   <ul class="rows">
-    <li>Dla kogo<span>spółki i grupy spółek</span></li>
-    <li>Źródło danych<span>JPK_KR z systemu księgowego</span></li>
-    <li>Wynik<span>miesięczny pakiet dla zarządu</span></li>
-    <li>Status<span>wdrożenia pilotażowe</span></li>
-   </ul>
   </div>
  </div>
 </section>
@@ -885,7 +907,7 @@ html[data-af-theme=light],html[data-af-theme=light] body{background:#F6F8FB!impo
   <h2>Tworzę rozwiązania, których sam chciałbym używać</h2>
   <p class="intro">Praca w finansach i analizie danych pokazuje mi, gdzie technologia realnie usprawnia codzienną pracę firm. AF Data Lab to miejsce, w którym rozwijam własne narzędzia.</p>
   <ul class="lab">
-   <li class="live"><span class="st">pilotaż</span><b>Centrum Controllingu</b><span>Zamknięcie miesiąca i kontrola raportowania w jednym miejscu.</span></li>
+   <li class="live"><span class="st">pilotaż</span><b>Centrum Kontroli</b><span>Zamknięcie miesiąca i kontrola raportowania w jednym miejscu.</span></li>
    <li><span class="st">koncepcja</span><b>AF CashFlow</b><span>Prognoza płynności i scenariusze finansowe.</span></li>
    <li><span class="st">koncepcja</span><b>AF Controller</b><span>Asystent w codziennej pracy controllera.</span></li>
    <li><span class="st">koncepcja</span><b>AF Data Validator</b><span>Automatyczna kontrola jakości i spójności danych.</span></li>
@@ -1150,5 +1172,10 @@ html[data-af-theme=light] .lg1{stop-color:#001B44}html[data-af-theme=light] .lg2
 })();
 </script>
 </div>
+<script>
+/* zakres usług: na telefonie zwinięty, na większych ekranach rozwinięty */
+(function(){var m=window.matchMedia('(max-width:560px)');function set(){document.querySelectorAll('.af .price .scope').forEach(function(d){if(m.matches)d.removeAttribute('open');else d.setAttribute('open','')})}set();if(m.addEventListener)m.addEventListener('change',set);
+document.querySelectorAll('.af .price .scope summary').forEach(function(x){x.addEventListener('click',function(e){if(!m.matches)e.preventDefault()})})})();
+</script>
 </body>
 </html>
