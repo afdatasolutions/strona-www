@@ -22,7 +22,8 @@ jobs:
             set sftp:auto-confirm yes;
             set net:max-retries 2;
             set net:timeout 30;
+            rm -r -f www/.git www/.github;
             mirror --reverse --verbose \
-              --exclude-glob .git* --exclude-glob .github/ --exclude README.md --exclude .htaccess \
+              --exclude ^\.git/ --exclude ^\.github/ --exclude-glob .gitignore --exclude ^README\.md$ --exclude ^\.htaccess$ \
               ./ www/;
             bye"
