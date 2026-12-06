@@ -1,4 +1,5 @@
 # Strona afdatasolutions.pl
 
-Pliki strony wdrażane przez integrację Git hostingu OVH (gałąź main).
-Zmiana w main = nowa wersja strony po wdrożeniu w OVH.
+Każda zmiana w gałęzi main trafia automatycznie na hosting OVH (folder www) przez GitHub Actions (.github/workflows/deploy.yml).
+Hasło FTP: tylko w Settings → Secrets and variables → Actions → FTP_PASSWORD.
+.htaccess w repozytorium to kopia zapasowa – nie jest wysyłany (na serwerze działa obecny).

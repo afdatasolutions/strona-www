@@ -1,0 +1,28 @@
+# Wdrożenie strony na hosting OVH przez FTP po każdej zmianie w gałęzi main.
+# Hasło FTP jest tylko w GitHub Secrets (FTP_PASSWORD) – wpisuje je właściciel, nigdy w kodzie.
+name: Wdrożenie na OVH
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: deploy-ovh
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wyślij pliki na OVH (folder www)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftp.cluster129.hosting.ovh.net
+          username: afdatax
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: www/
+          # .htaccess zostaje ten z serwera (działa), pliki repozytorium nie trafiają na stronę
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
+            .htaccess
